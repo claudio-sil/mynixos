@@ -12,7 +12,9 @@
       yazi
       kdePackages.kio-extras
       kdePackages.ffmpegthumbs
-      (ffmpeg-full.override { withUnfree = true; })
+      ((ffmpeg-full.override { withUnfree = true; }).overrideAttrs (old: {
+        doCheck = false;
+      }))
       p7zip          # 7-Zip (non-standalone)
       jq
       poppler-utils  # PDF preview

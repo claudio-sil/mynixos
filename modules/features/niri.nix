@@ -59,6 +59,8 @@
           "Mod+L".focus-column-right = _: {};
           "Mod+K".focus-window-up = _: {};
           "Mod+J".focus-window-down = _: {};
+          "Mod+U".focus-workspace-down = { };
+          "Mod+I".focus-workspace-up = { };
 
           "Mod+Shift+H".move-column-left = _: {};
           "Mod+Shift+L".move-column-right = _: {};
