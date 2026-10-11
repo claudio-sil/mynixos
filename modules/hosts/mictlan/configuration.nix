@@ -80,6 +80,7 @@
     alacritty
     btop
     bat
+    zip
     # Hardware diagnostics
     usbutils
     pciutils
