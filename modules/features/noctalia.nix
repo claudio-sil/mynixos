@@ -8,7 +8,7 @@
       # Seeds this into $HOME/.config/noctalia on first run only; after
       # that noctalia reads/writes there directly, so live changes made
       # in the app's own settings UI actually persist across restarts.
-      outOfStoreConfig = "$HOME/.config/noctalia";
+      outOfStoreConfig = "/home/claudio/.config/noctalia";
     };
 
     packages.myNoctaliaDuat = inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
@@ -16,7 +16,7 @@
       settings =
         (builtins.fromJSON
           (builtins.readFile ./noctalia-duat.json)).settings;
-      outOfStoreConfig = "$HOME/.config/noctalia";
+      outOfStoreConfig = "/home/claudio/.config/noctalia";
     };
   };
 }
