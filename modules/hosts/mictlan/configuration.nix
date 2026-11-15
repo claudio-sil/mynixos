@@ -6,7 +6,6 @@
       self.nixosModules.secrets
       self.nixosModules.niriMictlan
       self.nixosModules.nvidia
-      self.nixosModules.llm
       self.nixosModules.gdm
       self.nixosModules.bluetooth
       self.nixosModules.blender
@@ -69,6 +68,7 @@
     bg-macchiato = ''printf "\033]11;#24273a\007"'';
     bg-latte = ''printf "\033]11;#eff1f5\007"'';
     bg-nord = ''printf "\033]11;#2e3440\007"'';
+    blender-ai = ''nix develop "$HOME/myNixos#blender-ai"'';
   };
 
   environment.systemPackages = with pkgs; [
@@ -91,6 +91,15 @@
     iperf3
     ];
   
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+  libGL libxkbcommon libx11 libxi libxxf86vm
+  libxfixes libxrender zlib stdenv.cc.cc.lib
+  wayland libdecor
+  libsm libice
+  libxext libxcb libxrandr libxcursor libxinerama
+  freetype fontconfig glib dbus alsa-lib libxkbcommon
+];
 
   system.stateVersion = "25.11";
 };
